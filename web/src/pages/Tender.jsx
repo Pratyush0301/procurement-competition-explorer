@@ -38,11 +38,13 @@ export function Tender({ id }) {
         <Stat
           label="Estimated chance of a single bid"
           value={pct(data.probability)}
+          meter={data.probability}
           note={data.lots_estimated > 1 ? `average of ${num(data.lots_estimated)} lots, ${pct(data.probability_min)} to ${pct(data.probability_max)}` : "for its one lot"}
         />
         <Stat
           label="Similar past lots with one bid"
           value={pct(data.single_share)}
+          meter={data.single_share}
           note={data.single_share === null ? "not enough similar lots" : `of ${num(data.lots)} lots; median ${num(data.median_tenders)} tenders`}
         />
         <Stat label="Typical past value" value={eur(data.median_value_eur)} note={data.value_n ? `median of ${num(data.value_n)} lots with a value` : "no values published"} />

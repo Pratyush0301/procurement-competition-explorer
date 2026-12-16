@@ -71,7 +71,11 @@ export function Buyer({ id }) {
                 <td>{c.label}</td>
                 <td className="right">{c.reportable ? `${pct(c.rate)} (${num(c.k)}/${num(c.n)})` : "–"}</td>
                 <td className="right">{c.reportable ? pct(c.peer_rate) : "–"}</td>
-                <td>{c.reportable ? VERDICT[c.vs_peers] : "Not enough data"}</td>
+                <td>
+                  <span className={`pill ${!c.reportable ? "none" : c.vs_peers === "above peers" ? "above" : ""}`}>
+                    {c.reportable ? VERDICT[c.vs_peers] : "Not enough data"}
+                  </span>
+                </td>
                 <td className="right">{c.reportable_c ? pct(c.top_share) : "–"}</td>
                 <td>
                   {c.examples.map((url, i) => (

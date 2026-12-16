@@ -58,7 +58,7 @@ export default function Opportunities() {
                     <td>{t.label}</td>
                     <td className="nowrap">{t.first_deadline}</td>
                     <td className="right">{num(t.n_lots)}</td>
-                    <td className="right">{pct(t.probability)}</td>
+                    <td className="right"><span className="pill">{pct(t.probability)}</span></td>
                     <td className="right">{t.single_share === null ? "–" : `${pct(t.single_share)} of ${num(t.lots)}`}</td>
                   </tr>
                 ))}

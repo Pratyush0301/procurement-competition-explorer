@@ -20,11 +20,12 @@ export function CountryPicker({ value, onChange }) {
   );
 }
 
-export function Stat({ label, value, note }) {
+export function Stat({ label, value, note, meter }) {
   return (
     <div className="stat">
       <div className="stat-label">{label}</div>
       <div className="stat-value">{value}</div>
+      {meter != null && <span className="meter"><span style={{ width: pct(meter, 1) }} /></span>}
       {note && <div className="muted">{note}</div>}
     </div>
   );

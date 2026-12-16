@@ -7,7 +7,7 @@ export default function About() {
   if (!meta.data) return <Status {...meta} />;
   const { model } = meta.data;
   return (
-    <>
+    <div className="card">
       <h1>Method and limits</h1>
       <h2>Data</h2>
       <p>{meta.data.source} Award and contract notices of Germany, France and Poland, {meta.data.data_from} to {meta.data.data_to}. Only notices in the official journal are authentic.</p>
@@ -26,6 +26,6 @@ export default function About() {
         <li>Lots without a usable bid count or a linked contract notice are not modelled.</li>
         <li>The data does not refresh by itself.</li>
       </ul>
-    </>
+    </div>
   );
 }

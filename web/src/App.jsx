@@ -8,6 +8,15 @@ import { Tender, TenderSearch } from "./pages/Tender.jsx";
 
 const LINKS = [["", "Overview"], ["buyers", "Buyers"], ["opportunities", "Open tenders"], ["tenders", "Tender checker"], ["about", "Method"]];
 
+function Logo() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <rect width="28" height="28" rx="7" fill="#f5b301" />
+      <path d="M7 20v-6M14 20V8M21 20v-9" stroke="#0d1b3d" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function App() {
   const [route, setRoute] = useState(() => parseHash(window.location.hash));
   useEffect(() => {
@@ -26,18 +35,25 @@ export default function App() {
   else if (section === "about") page = <About />;
   return (
     <>
-      <header>
-        <span className="brand">Tender Competition Explorer</span>
-        <nav>
-          {LINKS.map(([to, name]) => (
-            <a key={to} href={`#/${to}`} aria-current={section === to ? "page" : undefined}>{name}</a>
-          ))}
-        </nav>
+      <header className="topbar">
+        <div className="wrap">
+          <a className="brand" href="#/">
+            <Logo />
+            Tender Competition Explorer
+          </a>
+          <nav>
+            {LINKS.map(([to, name]) => (
+              <a key={to} href={`#/${to}`} aria-current={section === to ? "page" : undefined}>{name}</a>
+            ))}
+          </nav>
+        </div>
       </header>
-      <main>{page}</main>
+      <main>{section === "" ? page : <div className="wrap">{page}</div>}</main>
       <footer>
-        Risk indicators from published EU notices. They are not findings or accusations about any
-        buyer or company. Source: TED, Publications Office of the European Union.
+        <div className="wrap">
+          Risk indicators from published EU notices. They are not findings or accusations about any
+          buyer or company. Source: TED, Publications Office of the European Union.
+        </div>
       </footer>
     </>
   );
