@@ -7,6 +7,9 @@ notices from **Germany, France and Poland** (TED, October 2024 to December 2026)
 Everything uses free tools and open data. Results are **risk indicators**, not findings or
 accusations about any buyer or company.
 
+**Live site:** https://tender-competition-explorer.onrender.com (free hosting; the first visit can
+take about a minute).
+
 ![Overview page](docs/images/overview.png)
 
 ## What it does

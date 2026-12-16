@@ -28,3 +28,11 @@ def test_refresh_date_moves_the_pull_end_and_open_day():
     assert out["full_pull"]["end"] == date(2027, 1, 9) == out["contract_pull"]["end"]
     assert out["market"]["as_of"] == date(2027, 1, 10)
     assert with_as_of({"market": {"as_of": 1}}, None) == {"market": {"as_of": 1}}
+
+
+def test_limit_follows_the_visitor_not_the_changing_proxy(tmp_path):
+    client = TestClient(create_app(web=tmp_path, limit=1))
+    first = {"cf-connecting-ip": "1.1.1.1", "x-forwarded-for": "1.1.1.1, 10.0.0.1"}
+    again = {"cf-connecting-ip": "1.1.1.1", "x-forwarded-for": "1.1.1.1, 10.0.0.2"}
+    assert client.get("/api/nothing", headers=first).status_code == 404
+    assert client.get("/api/nothing", headers=again).status_code == 429

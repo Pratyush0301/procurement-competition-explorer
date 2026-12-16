@@ -6,7 +6,7 @@ PC; the server only gets the computed tables (about 2.5 MB).
 ## What was tested on this PC (2026-12-16)
 - Image built and run with a 512 MB memory limit: page and API answered, about 252 MB in use.
 - One real refresh (`scripts/refresh.py --as-of 2026-12-16`): data moved from 14 to 15 December.
-- Not tested: any hosting provider, and the GitHub workflows (they run after the first push).
+- Hosted on Render: https://tender-competition-explorer.onrender.com
 
 ## Host
 - **Render free web service** (recommended): 512 MB memory; sleeps after 15 minutes idle and takes
