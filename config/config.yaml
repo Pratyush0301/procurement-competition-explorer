@@ -1,0 +1,74 @@
+seed: 42
+paths: {raw: data/raw, processed: data/processed, reports: reports}
+ted:
+  url: https://api.ted.europa.eu/v3/notices/search
+  page_size: 250
+  pause_seconds: 0.4
+  retries: 4
+  award_query: "notice-type=can-standard"
+  countries: [AUT, BEL, BGR, HRV, CYP, CZE, DNK, EST, FIN, FRA, DEU, GRC, HUN, IRL, ITA, LVA,
+              LTU, LUX, MLT, NLD, POL, PRT, ROU, SVK, SVN, ESP, SWE, NOR]
+  quarters: [2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2,
+             2026Q3, 2026Q4]
+  usable_from: 2024Q4            # bids-received data is mostly complete from this quarter
+  sample_days: [10, 16]          # one calendar week in the middle month of each quarter
+  fields:
+    - notice-identifier
+    - publication-number
+    - publication-date
+    - customization-id
+    - procedure-identifier
+    - procedure-type
+    - buyer-name
+    - buyer-country
+    - buyer-legal-type
+    - classification-cpv
+    - estimated-value-lot
+    - result-lot-identifier
+    - tender-lot-identifier
+    - tender-identifier
+    - BT-759-LotResult
+    - BT-760-LotResult
+    - BT-144-LotResult
+    - BT-135-Procedure
+    - tender-value
+    - tender-value-cur
+    - result-value-lot
+    - result-value-cur-lot
+    - estimated-value-cur-lot
+    - winner-name
+    - winner-country
+    - winner-size
+    - winner-identifier
+    - contract-nature-main-proc
+    - framework-agreement-lot
+    - buyer-identifier
+full_pull:
+  countries: [DEU, POL, FRA]
+  start: 2024-10-01
+  end: 2026-12-14                # last day pulled; the current month is incomplete
+  subdir: data/raw/full
+contract_pull:
+  query: "notice-type=cn-standard"
+  countries: [DEU, POL, FRA]
+  start: 2024-06-01
+  end: 2026-12-14
+  subdir: data/raw/contracts
+  fields: [publication-number, publication-date, procedure-identifier, procedure-type,
+    buyer-name, buyer-country, buyer-identifier, identifier-lot, estimated-value-lot,
+    estimated-value-cur-lot, deadline-receipt-tender-date-lot, award-criterion-type-lot,
+    contract-nature-main-lot, duration-period-value-lot, duration-period-unit-lot,
+    BT-5071-Lot, framework-agreement-lot, main-activity, legal-basis, classification-cpv,
+    electronic-auction-lot, reserved-procurement-lot, lots-max-allowed-proc]
+# Time split by award-notice publication date. Frozen on 2026-12-16, before any descriptive
+# analysis of Milestone 3. Test months stay untouched until the final run (Milestone 6).
+split:
+  train: [2024-10-01, 2025-12-31]
+  tune: [2026-01-01, 2026-06-30]
+  test: [2026-07-01, 2026-12-14]
+market:
+  as_of: 2026-12-16          # open tenders are those with a deadline on or after this day
+  review_sample: 10
+  max_days: 180              # longer windows are rolling systems, not ordinary tenders
+serving:
+  dir: data/serving

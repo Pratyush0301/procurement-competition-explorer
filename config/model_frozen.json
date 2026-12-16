@@ -1,0 +1,54 @@
+{
+  "model": "lightgbm",
+  "params": {
+    "num_leaves": 127,
+    "min_child_samples": 1000,
+    "n_estimators": 71,
+    "learning_rate": 0.05,
+    "feature_fraction": 0.8,
+    "lambda_l2": 1.0,
+    "seed": 42
+  },
+  "logistic_C": 0.01,
+  "best_baseline": "B3 buyer past rate",
+  "features": [
+    "country",
+    "cpv2",
+    "cpv3",
+    "procedure_type",
+    "cn_nature",
+    "region",
+    "cn_framework",
+    "main_activity",
+    "buyer_legal_type",
+    "log_value_eur",
+    "value_missing",
+    "duration_months",
+    "log_lots",
+    "n_criteria",
+    "price_only",
+    "has_quality",
+    "days_to_deadline",
+    "eauction",
+    "reserved",
+    "month",
+    "hist_buyer_n",
+    "hist_buyer_rate",
+    "hist_buyerdiv_n",
+    "hist_buyerdiv_rate",
+    "hist_market_n",
+    "hist_market_rate"
+  ],
+  "min_category_count": 50,
+  "train": [
+    "2024-10-01",
+    "2025-12-31"
+  ],
+  "calibration": "isotonic fitted on all tune months",
+  "test": [
+    "2026-07-01",
+    "2026-12-14"
+  ],
+  "code_sha256": "eedb72882dd5ad070d632a8d46f5fda6132af670b9703c686467b0defb9d8cbb",
+  "model_sha256": "026c1ce16665c7050f62ed134e8b0b3ceda702304ea287146f1e0c747f23ee89"
+}
