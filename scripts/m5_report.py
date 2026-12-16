@@ -71,7 +71,7 @@ R += ["## Limits", "",
       "- Winner size is not linked to lots, so the SME share of tenders is used instead.",
       "- Region comes from the contract notice, so unlinked awards count only in country segments.",
       "- Not done: comparison with published single-bid figures, and the manual review of flagged "
-      "notices (`05_review_sample.md` lists 10 for a person to check).", ""]  # fmt: skip
+      "notices (a sample of 10 is kept locally for a person to check).", ""]  # fmt: skip
 (resolve(cfg["paths"]["reports"]) / "05_market_opportunity.md").write_text(
     "\n".join(R), encoding="utf-8"
 )

@@ -62,4 +62,4 @@ The list is ranked within each country by the matched segment's past single-bid 
 - Typical contract value is known for only 15% of lots; show it with its count or not at all.
 - Winner size is not linked to lots, so the SME share of tenders is used instead.
 - Region comes from the contract notice, so unlinked awards count only in country segments.
-- Not done: comparison with published single-bid figures, and the manual review of flagged notices (`05_review_sample.md` lists 10 for a person to check).
+- Not done: comparison with published single-bid figures, and the manual review of flagged notices (a sample of 10 is kept locally for a person to check).
